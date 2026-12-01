@@ -19,3 +19,23 @@ function toggleUser(){
   im.src=user[curInd].image;
   
 }
+function randomUser(){
+  fetch("https://randomuser.me/api")
+  .then(function(res){
+    return res.json();
+  })
+  .then(function(data){
+    var nam=document.getElementById("n");
+    var gen=document.getElementById("g");
+    var im=document.getElementById("i");
+  
+  nam.innerHTML=data.results[0].name.first +" "+data.results[0].name.last;
+  gen.innerHTML=data.results[0].gender;
+  im.src=data.results[0].picture.large;
+  })
+  .catch(function(err){
+    console.log("Error is "+err);
+  })
+
+
+}
